@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños #25, Adriana! ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #ffe4ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* ESTRELLA FUGAZ ANIMADA */
+    .shooting-star {
+      position: fixed;
+      top: -100px;
+      right: -100px;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,215,0,0));
+      border-radius: 50%;
+      box-shadow: 0 0 15px #fff, 0 0 25px #ffd700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .shooting-star.animate {
+      animation: starShoot 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes starShoot {
+      0% {
+        top: 10%;
+        right: 0%;
+        opacity: 1;
+        width: 180px;
+      }
+      100% {
+        top: 70%;
+        right: 110%;
+        opacity: 0;
+        width: 0px;
+      }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #d81b60;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.8s ease;
+      width: 90%;
+      max-width: 600px;
+      z-index: 10;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .main-img {
+      width: 260px;
+      height: auto;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      border: none;
+      box-shadow: none;
+    }
+
+    .main-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* CARTA CON MARCA DE AGUA DE TULIPANES */
+    .card {
+      background: repeating-linear-gradient(
+        white,
+        white 28px,
+        #e3e3e3 29px
+      );
+      border-radius: 12px;
+      padding: 35px 40px;
+      border: 2px solid #e5e5e5;
+      width: 95%;
+      max-width: 700px;
+      text-align: left;
+      margin: 0 auto;
+      box-sizing: border-box;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ESTILOS DE LOS TULIPANES MARCA DE AGUA */
+    .tulip-watermark {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tulip-1 { top: 10px; right: 15px; width: 110px; transform: rotate(15deg); }
+    .tulip-2 { bottom: 20px; left: 10px; width: 130px; transform: rotate(-20deg); }
+    .tulip-3 { top: 40%; right: 25px; width: 90px; transform: rotate(45deg); }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3em;
+      text-align: left;
+      margin-bottom: 15px;
+      color: #d81b60;
+    }
+
+    .card p {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05em;
+      line-height: 1.8;
+      text-align: justify;
+      color: #444;
+      margin: 12px 0;
+    }
+
+    /* CONTENEDOR PRINCIPAL DEL PASTEL Y ROSAS */
+    .cake-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0 15px 0;
+    }
+
+    .pretty-rose {
+      width: 60px;
+      height: 80px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+      animation: floatRose 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatRose {
+      from { transform: translateY(0) rotate(-2deg); }
+      to { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* PASTEL GRANDE */
+    .cake-wrapper {
+      position: relative;
+      width: 240px;
+      height: 140px;
+    }
+
+    .cake-base {
+      position: absolute;
+      bottom: 0;
+      width: 240px;
+      height: 65px;
+      background: #ff80ab;
+      border-radius: 15px 15px 5px 5px;
+      box-shadow: inset 0 -10px 0 #f50057;
+    }
+
+    .cake-top {
+      position: absolute;
+      bottom: 55px;
+      left: 20px;
+      width: 200px;
+      height: 45px;
+      background: #ff80ab;
+      border-radius: 10px 10px 0 0;
+      box-shadow: inset 0 -8px 0 #f50057;
+    }
+
+    .frosting {
+      position: absolute;
+      bottom: 90px;
+      left: 15px;
+      width: 210px;
+      height: 15px;
+      background: #ffffff;
+      border-radius: 10px;
+    }
+
+    /* VELAS Y ANIMACIONES */
+    .candles-container {
+      position: absolute;
+      bottom: 102px;
+      left: 20px;
+      width: 200px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+      z-index: 5;
+    }
+
+    .candle-unit {
+      position: relative;
+      width: 5px;
+      height: 22px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 3px, #ff4081 3px, #ff4081 6px);
+      border-radius: 2px;
+    }
+
+    .flame-unit {
+      position: absolute;
+      top: -12px;
+      left: -2px;
+      width: 9px;
+      height: 12px;
+      background: linear-gradient(to top, #ff9100, #ffea00);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 8px #ffab00;
+      animation: flicker 0.15s infinite alternate;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .flame-unit.out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.2);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.15) rotate(3deg); }
+    }
+
+    /* HUMO */
+    .smoke-container {
+      position: absolute;
+      bottom: 110px;
+      left: 10px;
+      width: 220px;
+      height: 80px;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      justify-content: space-around;
+      overflow: hidden;
+    }
+
+    .smoke-puff {
+      width: 12px;
+      height: 12px;
+      background: rgba(200, 200, 200, 0.8);
+      border-radius: 50%;
+      opacity: 0;
+      filter: blur(4px);
+    }
+
+    .smoke-puff.animated {
+      animation: riseAndFade 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes riseAndFade {
+      0% { opacity: 0.9; transform: translateY(10px) scale(0.8); }
+      50% { opacity: 0.5; transform: translateY(-30px) scale(2.5); }
+      100% { opacity: 0; transform: translateY(-70px) scale(4); }
+    }
+
+    /* RELOJ FESTEJERO DE LOS 25 */
+    .age-badge {
+      background: #fff0f5;
+      border: 2px dashed #ff4081;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 15px 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .age-badge div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .age-badge .num {
+      font-size: 1.4em;
+      font-weight: 700;
+      color: #d81b60;
+    }
+
+    .age-badge .lbl {
+      font-size: 0.75em;
+      color: #666;
+      text-transform: uppercase;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .return-btn, .for-you-btn, .wish-btn {
+      padding: 12px 22px;
+      font-size: 1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
+      box-shadow: 0 6px 15px rgba(216, 27, 96, 0.3);
+    }
+
+    .for-you-btn { background: linear-gradient(135deg, #ff4081, #d81b60); }
+    .wish-btn { background: linear-gradient(135deg, #ff9100, #ff6d00); }
+    .return-btn { background: linear-gradient(135deg, #757575, #424242); }
+
+    .for-you-btn:hover, .return-btn:hover, .wish-btn:hover { transform: scale(1.05); }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4f81;
+      font-size: 20px;
+      pointer-events: none;
+      animation: float 6s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 25px 20px; width: 100%; }
+      .card h3 { font-size: 1.8em; text-align: center; }
+      .card p { font-size: 0.95em; line-height: 1.7; }
+      h2 { font-size: 1.3em; }
+      .main-img { width: 200px; }
+      .pretty-rose { width: 40px; height: 60px; }
+      .cake-wrapper { width: 200px; }
+      .cake-base { width: 200px; }
+      .cake-top { width: 170px; left: 15px; }
+      .frosting { width: 180px; left: 10px; }
+      .candles-container { width: 170px; left: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="shooting-star" id="star"></div>
+
+  <!-- PANTALLA 1 -->
+  <div class="screen active" id="screen1">
+    <h2>Hola Mi amor, te llegó un correo 📩</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIoZc0uZUpJ3AnX7bdY3i7Kmz4D_5ow4-amORSQ83Kag&s=10" alt="Correo" class="main-img" onclick="playBirthdaySong(); nextScreen(2);">
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div class="screen" id="screen2">
+    <h2>Una cartita para ti ✉️</h2>
+    <img src="https://i.pinimg.com/736x/08/8a/d8/088ad89bd98763783954b4aa5b957f89.jpg" alt="Carta" class="main-img" onclick="nextScreen(3)">
+  </div>
+
+  <!-- PANTALLA 3 -->
+  <div class="screen" id="screen3">
+    <h2>¡Ábralo! 💖</h2>
+    <img src="https://i.pinimg.com/736x/0b/97/89/0b978918f0efa0174a6e72d67f2c442a.jpg" alt="Sobre" class="main-img" onclick="nextScreen(4)">
+  </div>
+
+  <!-- PANTALLS 4 -->
+  <div class="screen" id="screen4">
+    <h2>¿Qué dirá? ✨</h2>
+    <img src="https://i.pinimg.com/736x/40/0d/cf/400dcf7b1230e9e6ca787fa30a66c924.jpg" alt="Carta lista" class="main-img" onclick="nextScreen(5)">
+  </div>
+
+  <!-- PANTALLA 5: CARTA CON MARCA DE AGUA DE TULIPANES -->
+  <div class="screen" id="screen5">
+    <div class="card">
+      
+      <!-- Tulipanes SVG como marcas de agua -->
+      <svg class="tulip-watermark tulip-1" viewBox="0 0 100 120" fill="#d81b60">
+        <path d="M50 80 Q48 105 50 120" stroke="#d81b60" stroke-width="3" fill="none"/>
+        <path d="M30 40 C 20 20, 40 10, 50 25 C 60 10, 80 20, 70 40 C 60 70, 40 70, 30 40 Z"/>
+      </svg>
+      <svg class="tulip-watermark tulip-2" viewBox="0 0 100 120" fill="#d81b60">
+        <path d="M50 80 Q48 105 50 120" stroke="#d81b60" stroke-width="3" fill="none"/>
+        <path d="M30 40 C 20 20, 40 10, 50 25 C 60 10, 80 20, 70 40 C 60 70, 40 70, 30 40 Z"/>
+      </svg>
+      <svg class="tulip-watermark tulip-3" viewBox="0 0 100 120" fill="#d81b60">
+        <path d="M50 80 Q48 105 50 120" stroke="#d81b60" stroke-width="3" fill="none"/>
+        <path d="M30 40 C 20 20, 40 10, 50 25 C 60 10, 80 20, 70 40 C 60 70, 40 70, 30 40 Z"/>
+      </svg>
+
+      <div class="card-content">
+        <h3>¡Feliz Cumpleaños Adriana 🎉❤️</h3>
+        <p>Ojistos lindos</p>
+        <p><strong>¡Hoy es un día muy especial porque das una vuelta al sol una vez más, mi amor! 💖</strong></p>
+        <p>Deseo de todo corazón que pases un cumpleaños increíble, lleno de risas, momentos bonitos y mucha felicidad. Solo quería recordarte lo mucho que me importas. Espero que este pequeño detalle te guste y, sobre todo, que te saque una sonrisa.</p>
+        <p>Me atraes de una manera tan natural, como la Luna es atraída por la Tierra; simplemente sucede, sin tener que forzarlo. 🌙🌎, 💗</p>
+        <p style="text-align: center; font-weight: bold; color: #d81b60; margin-top: 15px;">
+          ¡Te quiero, Adriana! 🌹✨
+        </p>
+
+        <div class="btn-group">
+          <button class="for-you-btn" onclick="nextScreen(6)">Para ti 🌹✨</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PANTALLA 6: PASTEL CON VELAS + BOTÓN VOLVER INICIO -->
+  <div class="screen" id="screen6">
+    <div class="card" style="text-align: center;">
+      <h3>¡24/08/2026 - Tus 25 Años! 🌹✨</h3>
+
+      <div class="age-badge">
+        <div><span class="num">25</span><span class="lbl">Años</span></div>
+        <div><span class="num">300</span><span class="lbl">Meses</span></div>
+        <div><span class="num">9,131</span><span class="lbl">Días</span></div>
+        <div><span class="num">∞</span><span class="lbl">Amor</span></div>
+      </div>
+      
+      <div class="cake-section">
+        <!-- Rosa Izquierda -->
+        <svg class="pretty-rose" viewBox="0 0 100 120">
+          <path d="M50 60 Q48 95 50 115" stroke="#2e7d32" stroke-width="4" fill="none"/>
+          <path d="M50 90 Q30 85 25 75 Q35 70 50 85" fill="#4caf50"/>
+          <path d="M50 95 Q70 90 75 80 Q65 75 50 90" fill="#388e3c"/>
+          <path d="M30 40 C 20 20, 40 10, 50 25 C 60 10, 80 20, 70 40 C 60 55, 40 55, 30 40 Z" fill="#b71c1c"/>
+          <path d="M35 35 C 30 20, 45 15, 50 25 C 55 15, 70 20, 65 35 C 55 45, 45 45, 35 35 Z" fill="#d32f2f"/>
+          <path d="M40 30 C 35 22, 48 18, 50 25 C 52 18, 65 22, 60 30 C 52 38, 48 38, 40 30 Z" fill="#e53935"/>
+          <path d="M45 26 Q 50 20 55 26 Q 50 32 45 26 Z" fill="#ff5252"/>
+        </svg>
+
+        <!-- Pastel Interactivo -->
+        <div class="cake-wrapper">
+          <div class="candles-container" id="candles-group"></div>
+          
+          <div class="smoke-container" id="smoke">
+            <div class="smoke-puff"></div>
+            <div class="smoke-puff"></div>
+            <div class="smoke-puff"></div>
+            <div class="smoke-puff"></div>
+            <div class="smoke-puff"></div>
+          </div>
+
+          <div class="frosting"></div>
+          <div class="cake-top"></div>
+          <div class="cake-base"></div>
+        </div>
+
+        <!-- Rosa Derecha -->
+        <svg class="pretty-rose" viewBox="0 0 100 120" style="transform: scaleX(-1);">
+          <path d="M50 60 Q48 95 50 115" stroke="#2e7d32" stroke-width="4" fill="none"/>
+          <path d="M50 90 Q30 85 25 75 Q35 70 50 85" fill="#4caf50"/>
+          <path d="M50 95 Q70 90 75 80 Q65 75 50 90" fill="#388e3c"/>
+          <path d="M30 40 C 20 20, 40 10, 50 25 C 60 10, 80 20, 70 40 C 60 55, 40 55, 30 40 Z" fill="#b71c1c"/>
+          <path d="M35 35 C 30 20, 45 15, 50 25 C 55 15, 70 20, 65 35 C 55 45, 45 45, 35 35 Z" fill="#d32f2f"/>
+          <path d="M40 30 C 35 22, 48 18, 50 25 C 52 18, 65 22, 60 30 C 52 38, 48 38, 40 30 Z" fill="#e53935"/>
+          <path d="M45 26 Q 50 20 55 26 Q 50 32 45 26 Z" fill="#ff5252"/>
+        </svg>
+      </div>
+
+      <p id="wish-text" style="font-weight: bold; color: #d81b60; margin: 15px 0;">
+        ¡Pide un deseo y apaga tus 25 velitas, Adriana! 🎂🥳❤️
+      </p>
+
+      <div class="btn-group">
+        <button class="wish-btn" onclick="blowCandle()">Apagar las 25 velas y pedir un deseo 🎂✨</button>
+        <button class="for-you-btn" onclick="nextScreen(5)">Ver carta ✉️</button>
+        <button class="return-btn" onclick="nextScreen(1)">Volver al inicio 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       CONTROL DE FECHA 
+       ========================================== */
+    const modoPruebaParaTiHoy = false; 
+
+    if (!modoPruebaParaTiHoy) {
+      const hoy = new Date();
+      const fechaCumple = new Date(2026, 7, 24);
+
+      if (hoy < fechaCumple) {
+        document.body.innerHTML = `
+          <div style="max-width: 450px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: auto;">
+            <h2 style="color: #d81b60; font-family: 'Dancing Script', cursive; font-size: 2.5em;">¡Shhh, es una sorpresa! 🤫💖</h2>
+            <p style="font-family: 'Poppins', sans-serif; color: #555; line-height: 1.6;">
+              Este pequeño detalle está guardado con mucho amor y solo se abrirá automáticamente para ti el día <strong>24 de agosto</strong>. ¡Espéralo con ansias, ojitos lindos! ✨🌹
+            </p>
+          </div>
+        `;
+        throw new Error("Página bloqueada.");
+      }
+    }
+
+    /* GENERADOR DE MÚSICA EXTENDIDA (Sintetizador Web Audio) */
+    function playBirthdaySong() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+
+        // Secuencia completa extendida (repite la melodía varias veces para que dure más de 20-30 segundos)
+        const baseMelody = [
+          { freq: 264, duration: 0.3 }, { freq: 264, duration: 0.3 }, { freq: 297, duration: 0.6 }, { freq: 264, duration: 0.6 }, { freq: 352, duration: 0.6 }, { freq: 330, duration: 1.0 },
+          { freq: 264, duration: 0.3 }, { freq: 264, duration: 0.3 }, { freq: 297, duration: 0.6 }, { freq: 264, duration: 0.6 }, { freq: 396, duration: 0.6 }, { freq: 352, duration: 1.0 },
+          { freq: 264, duration: 0.3 }, { freq: 264, duration: 0.3 }, { freq: 528, duration: 0.6 }, { freq: 440, duration: 0.6 }, { freq: 352, duration: 0.6 }, { freq: 330, duration: 0.6 }, { freq: 297, duration: 1.0 },
+          { freq: 466, duration: 0.3 }, { freq: 466, duration: 0.3 }, { freq: 440, duration: 0.6 }, { freq: 352, duration: 0.6 }, { freq: 396, duration: 0.6 }, { freq: 352, duration: 1.2 }
+        ];
+
+        // Duplicamos la secuencia para que suene de forma continua y dure buen rato
+        const notes = [...baseMelody, ...baseMelody];
+
+        let time = ctx.currentTime;
+        notes.forEach(note => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          
+          osc.type = 'triangle'; // Sonido un poco más suave y dulce
+          osc.frequency.setValueAtTime(note.freq, time);
+          
+          gain.gain.setValueAtTime(0.12, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + note.duration - 0.05);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(time);
+          osc.stop(time + note.duration);
+          time += note.duration + 0.04;
+        });
+      } catch (e) {
+        console.log("Audio no soportado o bloqueado por navegador", e);
+      }
+    }
+
+    /* GENERAR LAS 25 VELAS */
+    const candlesGroup = document.getElementById("candles-group");
+    for (let i = 0; i < 25; i++) {
+      const candle = document.createElement("div");
+      candle.className = "candle-unit";
+      const flame = document.createElement("div");
+      flame.className = "flame-unit";
+      flame.id = `flame-${i}`;
+      candle.appendChild(flame);
+      candlesGroup.appendChild(candle);
+    }
+
+    function nextScreen(num) {
+      const current = document.querySelector(".screen.active");
+      if (current) current.classList.remove("active");
+      document.getElementById("screen" + num).classList.add("active");
+    }
+
+    /* CONFETI */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ["#ff4081", "#ffeb3b", "#00e676", "#00b0ff", "#e040fb", "#ff9100"];
+      for (let i = 0; i < 150; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2 + 50,
+          vx: (Math.random() - 0.5) * 20,
+          vy: (Math.random() - 0.8) * 20,
+          size: Math.random() * 8 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.3;
+        p.rotation += p.rSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        if (p.y > canvas.height) particles.splice(index, 1);
+      });
+
+      if (particles.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    /* ANIMACIÓN DE APAGADO Y ESTRELLA FUGAZ */
+    function blowCandle() {
+      const flames = document.querySelectorAll('.flame-unit');
+      flames.forEach((flame, index) => {
+        setTimeout(() => {
+          flame.classList.add('out');
+        }, index * 25);
+      });
+
+      const smokePuffs = document.querySelectorAll('.smoke-puff');
+      smokePuffs.forEach((puff, index) => {
+        setTimeout(() => {
+          puff.classList.add('animated');
+        }, index * 100);
+      });
+
+      /* Disparar la Estrella Fugaz */
+      const star = document.getElementById('star');
+      star.classList.remove('animate');
+      void star.offsetWidth; 
+      star.classList.add('animate');
+
+      setTimeout(() => {
+        const wishText = document.getElementById("wish-text");
+        wishText.innerHTML = "🌠 ¡Deseo concedido, mi amor! Que tus 25 años estén llenos de bendiciones. ❤️✨";
+        launchConfetti();
+      }, 600);
+    }
+
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart");
+      const simbolos = ["❤️", "💖", "🌸", "💕", "✨"];
+      corazon.innerHTML = simbolos[Math.floor(Math.random() * simbolos.length)];
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 15 + 15 + "px";
+      corazon.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => { corazon.remove(); }, 6000);
+    }
+
+    setInterval(crearCorazon, 350);
+  </script>
+
+</body>
+</html>
